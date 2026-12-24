@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research · Ivan Lerner</title><link rel="icon" href="/mark.svg"><meta name="description" content="Ivan Lerner, MD, PhD. Machine learning for medicine, dynamic causal discovery and clinical language models."><link rel="stylesheet" href="/_astro/Site.SNC5sO6Y.css"></head> <body> <a class="skip" href="#main">
+Skip to content
+</a> <header> <div class="wrap row"> <a class="brand" href="/"> <img src="/mark.svg" alt="" width="34">
+Ivan Lerner
+</a> <button id="menu" aria-controls="nav" aria-expanded="false">
+Menu ☰
+</button> <nav id="nav"> <a href="/"> Home </a><a aria-current="page" href="/research/"> Research </a><a href="/publications/"> Publications </a><a href="/teaching/"> Teaching </a><a href="/science-communication/"> Science Communication </a> </nav> </div> </header> <main id="main" class="wrap"> <h1>Research</h1>  <p class="lead">
+I develop statistical methods for learning from clinical records. My work
+    spans the dynamics of disease, drug safety and the information clinicians
+    capture in words.
+</p> <div class="columns"> <aside> <a href="#forecasting">Structure learning</a> <a href="#pharmwas">PharmWAS</a> <a href="#reasoning">Medical reasoning</a> <a href="#language">Clinical language</a> </aside> <div class="body"> <section id="forecasting"> <div class="over">StructGP · Clinical time series</div> <h2>Differentiable structure learning</h2> <p>
+Blood pressure may be recorded every minute while a lab result arrives
+          once a day. Which signals help predict one another, and over what time
+          scales?
+</p> <p>
+I developed <strong>StructGP</strong> to learn a sparse graph of
+          temporal dependencies and forecast clinical trajectories jointly. By
+          making the graph structure differentiable, we can use gradient-based
+          optimization to learn which connections to retain alongside the
+          parameters of a continuous-time Gaussian process. The resulting graph
+          describes predictive relationships. A causal interpretation requires
+          additional assumptions.
+</p> <p>
+In our <a href="https://doi.org/10.1186/s13040-026-00606-5">paper</a>,
+          we evaluated forecasts on the PhysioNet Challenge dataset of 12,000
+          patients. In a separate study of 1,008 patients with septic shock, we
+          used 18 hours of observations to forecast the next six hours.
+</p> <h3>Which trajectory fits a new patient?</h3> <p>
+LP-StructGP learns patterns shared across patients. This example
+          from my SODA seminar uses two such patterns learned from 12
+          simulated patients. Move the slider to see how measurements from a
+          new patient change the relative weight of each pattern.
+</p> <figure class="paths"> <div class="row"> <strong>Updating the forecast</strong> <small>Simulation</small> </div> <svg viewBox="0 0 620 236" role="img" aria-label="The orange trajectory adapts to new observations. The dashed curve keeps both pathway weights equal."> <g> <text x="0" y="64"> 1 </text> <path d="M28 58H609" stroke="#dbcbb3" stroke-dasharray="4 4"></path> </g><g> <text x="0" y="117"> 0 </text> <path d="M28 111H609" stroke="#dbcbb3" stroke-dasharray="4 4"></path> </g><g> <text x="0" y="170"> -1 </text> <path d="M28 164H609" stroke="#dbcbb3" stroke-dasharray="4 4"></path> </g> <path id="band" fill="#f7d9a1"></path> <path stroke="#865d9a" stroke-dasharray="6 4" stroke-width="2" fill="none" id="base"></path> <path id="fit" stroke="#b75004" stroke-width="3" fill="none"></path> <g id="obs"></g> <text x="29" y="228"> 0 </text><text x="219" y="228"> 5 </text><text x="409" y="228"> 10 </text><text x="599" y="228"> 15 </text> <text x="280" y="228">
+Time
+</text> </svg> <label for="samples"> <output id="count"></output> <output id="weight"></output> </label> <input type="range" id="samples" min="1" max="25" value="9"> <figcaption>
+Add observations to update the orange forecast. Dots show available
+    measurements. The dashed line keeps both weights at 50%. The band shows a
+    95% interval for the latent signal conditional on fitted weights. It
+    excludes measurement noise and uncertainty in the weights.
+</figcaption> </figure> <script type="module" src="/_astro/Paths.astro_astro_type_script_index_0_lang.DAHIBINy.js"></script> <p>
+I’m extending this work in <strong>GenSP</strong>, a research library
+          for generalized likelihoods. One goal is to model continuous
+          measurements alongside ordered observations such as clinical scores.
+</p> <div class="links"> <a href="https://github.com/ivanlerner/structgp-paper">
+StructGP code ↗
+</a> <a href="https://arxiv.org/abs/2502.11680">
+Spectral structure learning ↗
+</a> </div> </section> <section id="pharmwas"> <div class="over">PharmWAS · Real-world evidence · 2022</div> <h2>Screening for unexpected drug associations</h2> <p>
+In the early months of COVID-19, we wanted to identify medications
+          worth investigating without having to nominate a candidate drug in
+          advance. In PharmWAS, we applied the same analysis to 87 treatments
+          prescribed within 48 hours of hospital admission.
+</p> <p>
+Four drugs were associated with higher 28-day mortality after
+          adjustment for confounding and multiple comparisons. Two, diazepam and
+          tramadol, passed the study’s automated diagnostic checks. These
+          signals generated hypotheses for follow-up studies. They could also
+          reflect why patients received those drugs.
+</p> <div class="links"> <a href="https://doi.org/10.2196/35190">PharmWAS paper ↗</a> <a href="https://doi.org/10.2196/38505">Correction ↗</a> <a href="https://github.com/ivanlerner/pharmwas">Code ↗</a> </div> </section> <section id="reasoning"> <div class="over">Medical reasoning</div> <h2>Clinical reasoning in emergency medicine</h2> <p>
+What can a model infer from a patient’s account before an examination?
+          I lead the emergency medicine workstream of LLM4ALL. I helped define
+          which information the model could use and how to derive reference
+          outcomes from care over 48 hours. I supervised clinical evaluation at
+          Georges Pompidou Hospital.
+</p> </section> <section id="language"> <div class="over">Clinical language</div> <h2>From text to structured evidence</h2> <p>
+My earlier work on French clinical records explored how medical
+          terminologies help identify entities when annotated examples are
+          scarce. In <a href="https://arxiv.org/abs/2004.11622">MedRNNG</a>, we
+          treated prescriptions as sentences with a grammar, connecting a dose
+          or a frequency to the medication it describes.
+</p> <p id="screening">
+We used word embeddings and past screening decisions to identify
+          papers for living network meta-analyses. In four reviews, this
+          approach would have reduced manual screening by 53%, while missing
+          three of 124 citations eligible for full-text review.
+</p> <div class="links"> <a href="https://github.com/ivanlerner/apcner">APcNER ↗</a><a href="https://github.com/ivanlerner/medrnng">MedRNNG ↗</a><a href="https://github.com/ivanlerner/automatic_screening_nma">Literature screening ↗</a> </div> </section> </div> </div>  </main> <footer> <div class="wrap row"> <span>Ivan Lerner, MD, PhD · Paris, France</span> <div class="links"> <a href="mailto:lerner.ivan@gmail.com">Email ↗</a><a href="https://scholar.google.com/citations?user=1TglQmsAAAAJ">Google Scholar ↗</a><a href="https://github.com/ivanlerner">GitHub ↗</a> </div> </div> </footer> <script type="module">const e=document.querySelector("#menu");e.addEventListener("click",()=>e.setAttribute("aria-expanded",String(e.getAttribute("aria-expanded")!=="true")));</script> </body> </html>
